@@ -343,6 +343,50 @@
           "alt": "Пустой больничный коридор с зеленоватыми стенами и рядом дверей"
         }
       ]
+    },
+    {
+      "id": "nagrady",
+      "anchor": "ii-nagrady",
+      "title": "Награды",
+      "subtitle": "III место · Кубок нейроконтента, Цифровой Сенеж · 08.12.2026",
+      "images": [
+        {
+          "src": "/img/ai/nagrady/senezh-diploma-stage-0496.jpg",
+          "alt": "Команда «Котмонавты» на сцене: трое в футболках с эмблемой, у одного в руках диплом III места",
+          "focus": "78% 12%",
+          "full": "https://yadi.sk/i/QtddH-ZPuNb_Yw"
+        },
+        {
+          "src": "/img/ai/nagrady/senezh-stage-0326.jpg",
+          "alt": "Команда «Котмонавты» на сцене под экраном «Цифровой Сенеж будущего»",
+          "focus": "50% 50%",
+          "full": "https://yadi.sk/i/KQtFMNcKrAxfHg"
+        },
+        {
+          "src": "/img/ai/nagrady/senezh-stage-0354.jpg",
+          "alt": "Награждение на сцене: «Котмонавты» и другие команды-победители",
+          "focus": "40% 50%",
+          "full": "https://yadi.sk/i/qjWGKbfyKFkMvg"
+        },
+        {
+          "src": "/img/ai/nagrady/senezh-sofa-0779.jpg",
+          "alt": "Трое «Котмонавтов» сидят на розовом диване на фоне неоновой эмблемы",
+          "focus": "50% 40%",
+          "full": "https://yadi.sk/i/Nby_CQ5Bj7xWng"
+        },
+        {
+          "src": "/img/ai/nagrady/senezh-team-084.jpg",
+          "alt": "Команда «Котмонавты» держит зеркальный шар на розовом ковре",
+          "focus": "50% 18%",
+          "full": "https://yadi.sk/i/ghp6CsmwXsebnw"
+        },
+        {
+          "src": "/img/ai/nagrady/senezh-group-0524.jpg",
+          "alt": "Общее фото финалистов Кубка нейроконтента на сцене",
+          "focus": "50% 50%",
+          "full": "https://yadi.sk/i/GJpfDNQNhk5W6Q"
+        }
+      ]
     }
   ]
 }

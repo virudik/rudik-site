@@ -5,7 +5,7 @@
   // Тот же порядок карточек, что в основной ИИшнице.
   var items = (window.RUDIK_VIDEOS || []).slice();
   function group(v) {
-    if (v.file || (v.rutube && v.review !== 'pending') || v.youtube || v.vk) return 0;
+    if (v.file || (v.rutube && v.review !== 'pending') || v.youtube || v.vk || v.yadisk) return 0;
     if (v.rutube || v.review === 'pending') return 1;
     return 2;
   }
@@ -61,10 +61,29 @@
           if (vf.src.indexOf('autoplay=') < 0) vf.src += '&autoplay=1';
         });
       }
+    } else if (v.yadisk && /^https:\/\/yadi\.sk\/i\/[A-Za-z0-9_-]{6,}$/.test(v.yadisk.key || '')) {
+      var yPoster = document.createElement('button');
+      yPoster.type = 'button'; yPoster.className = 'rv-poster';
+      yPoster.setAttribute('aria-label', 'Смотреть: ' + v.title);
+      if (v.poster) { var yImg = document.createElement('img'); yImg.src = v.poster; yImg.alt = ''; yPoster.appendChild(yImg); }
+      var yPlay = document.createElement('div'); yPlay.className = 'rv-play'; yPoster.appendChild(yPlay);
+      b.appendChild(yPoster);
+      yPoster.addEventListener('click', function () {
+        var yf = document.createElement('iframe');
+        yf.src = '/video/senezh-player.html?k=' + encodeURIComponent(v.yadisk.key) + '&autoplay=1';
+        yf.title = v.title; yf.allow = 'autoplay; fullscreen; picture-in-picture'; yf.allowFullscreen = true;
+        b.insertBefore(yf, yPoster); yPoster.parentNode.removeChild(yPoster);
+      });
     } else {
       b.innerHTML = '<div class="rv-soon">скоро</div>';
     }
     c.appendChild(b);
+    if (v.yadisk && /^https:\/\/yadi\.sk\/i\/[A-Za-z0-9_-]{6,}$/.test(v.yadisk.key || '')) {
+      var ysrc = document.createElement('a');
+      ysrc.href = v.yadisk.key; ysrc.textContent = 'Открыть оригинал на Яндекс Диске';
+      ysrc.className = 'rv-source'; ysrc.target = '_blank'; ysrc.rel = 'noopener noreferrer';
+      c.appendChild(ysrc);
+    }
     if (v.vk && typeof v.vk.href === 'string') {
       var source = document.createElement('a');
       source.href = v.vk.href; source.textContent = 'Открыть во ВКонтакте';

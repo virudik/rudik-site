@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Кубок нейроконтента — Цифровой Сенеж, III место</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#e{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:14px;color:#fff;font:15px/22px 'Open Sans',Arial,sans-serif}#e a{color:#8cc8ff}</style></head>
+<body><video id="v" controls playsinline preload="metadata" poster="/video/senezh-final.jpg"></video><div id="e"></div>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search),key=q.get('k')||'';
+  var v=document.getElementById('v'),e=document.getElementById('e');
+  if(!/^https:\/\/yadi\.sk\/i\/[A-Za-z0-9_-]{6,}$/.test(key)){e.style.display='flex';e.textContent='Видео недоступно';return}
+  function fail(){e.style.display='flex';e.innerHTML='Не удалось загрузить видео. <a href="'+key+'" target="_blank" rel="noopener noreferrer">Открыть на Яндекс Диске</a>'}
+  fetch('https://cloud-api.yandex.net/v1/disk/public/resources/download?public_key='+encodeURIComponent(key),{cache:'no-store',referrerPolicy:'no-referrer'})
+    .then(function(r){if(!r.ok)throw 0;return r.json()})
+    .then(function(j){var h=String(j&&j.href||'');if(!/^https:\/\/[a-z0-9.-]+\.yandex\.(net|ru)\//.test(h))throw 0;
+      v.addEventListener('error',fail);v.src=h;v.load();
+      if(q.get('autoplay')==='1'){var p=v.play();if(p&&p.catch)p.catch(function(){})}})
+    .catch(fail);
+})();
+</script></body></html>

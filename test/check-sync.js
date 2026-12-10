@@ -43,7 +43,7 @@ ok('both calendars hl=ru', (main.match(/hl=ru/g) || []).length >= 2 && (test.mat
   ok('loop on both: ' + src, main.indexOf(src) >= 0 && test.indexOf(src) >= 0);
 });
 ok('spoon loop is current masha-loop.mp4?v=5', /masha-loop\.mp4\?v=5/.test(test));
-ok('videos-data shared', /videos-data\.js\?v=16/.test(main) && /videos-data\.js\?v=16/.test(test));
+ok('videos-data shared', /videos-data\.js\?v=17/.test(main) && /videos-data\.js\?v=17/.test(test));
 ok('test links ИИшница out, does not embed iiDance', test.indexOf('id="iiDance"') < 0 && /href="\/иишница\/"/.test(test));
 ok('main still has iiDance/iiDetective/iiShip', /id="iiDance"/.test(main) && /id="iiDetective"/.test(main) && /id="iiShip"/.test(main));
 
@@ -100,14 +100,14 @@ ok('test Video click stays on the TV section under the sticky bar',
   /getAttribute\('href'\) !== '#video'/.test(read('test/test.js')) &&
   /function go\(y\)/.test(read('test/test.js')) &&
   /id="video"/.test(test) && /Видео со мной из того что шло по телику/.test(test) &&
-  /\/test\/test\.js\?v=8/.test(test));
+  /\/test\/test\.js\?v=9/.test(test));
 ok('Unassigned cards preserved: Матиз, Кот-детектив, Роскосмос',
   ['Матиз', 'Кот-детектив', 'Роскосмос'].every(function (n) { return vids.includes("title: '" + n + "'"); }));
 copies.forEach(function (rel) {
   var html = read(rel);
   ok(rel + ' loads the new portfolio and navigation code',
-    /\/js\/videos-data\.js\?v=16/.test(html) &&
-    /\/js\/rudik\.js\?v=9/.test(html) &&
+    /\/js\/videos-data\.js\?v=17/.test(html) &&
+    /\/js\/rudik\.js\?v=10/.test(html) &&
     /\/js\/clean-urls\.js\?v=3/.test(html) &&
     /\/css\/extra\.css\?v=28/.test(html));
 });
@@ -135,7 +135,7 @@ var ranks = names.map(function (name) {
   return 2;
 });
 ok('Video cards unique after merging twice-named films',
-  names.length === 16 && new Set(names).size === 16 &&
+  names.length === 17 && new Set(names).size === 17 &&
   names.filter(function (x) { return x.includes('Очень Странный Дед Мороз'); }).length === 1 &&
   names.filter(function (x) { return x.includes('Звёздные войны в деревне'); }).length === 1);
 ok('Replaced original MP4 absent only after Drive backup and Rutube verification', !vids.includes('/video/alina-ny.mp4') && !vids.includes('/video/zv.mp4') && !fs.existsSync(path.join(root,'video/alina-ny.mp4')) && !fs.existsSync(path.join(root,'video/zv.mp4')));
@@ -153,7 +153,7 @@ ok('Kotmonavty third card uses owner 13Nov Rutube link and player',
   renderGrid.children[2].children[1].children[0].src === 'https://rutube.ru/play/embed/7be3173c4b9fb2411d7c83b6e6622e01');
 
 ok('Remaining videos before remaining soon cards', ranks.slice(6).every(function (v, i, a) { return i === 0 || v >= a[i - 1]; }));
-ok('Explicit order preserves pending flags and all sixteen cards', names.length === 16 && renderWindow.RUDIK_VIDEOS.filter(function (v) { return v.review === 'pending'; }).length === 0);
+ok('Explicit order preserves pending flags and all seventeen cards', names.length === 17 && renderWindow.RUDIK_VIDEOS.filter(function (v) { return v.review === 'pending'; }).length === 0);
 ok('Pending Rutube IDs not falsely labeled as confirmed moderation',
   /Публикация на Rutube проверяется/.test(read('js/rudik.js')) &&
   !/На модерации/.test(read('js/videos-data.js')));
@@ -199,7 +199,7 @@ var credits = renderWindow.RUDIK_VIDEOS.find(function (v) { return v.rutube === 
 ok('Seregius end credits is the next ready Rutube card after the owner sequence',
   credits && credits.order === 9 && credits.title === 'Серёгиус. Титры под финальный номер' &&
   !credits.file && credits.review !== 'pending' && (vids.match(/eb1ba5166e11e31bd283b67076f6e418/g) || []).length === 1 &&
-  names[7] === 'Алина в школе' && names[9] === credits.title && names[10] === 'Канцлер Серёгиус' &&
+  names[7] === 'Алина в школе' && names[9] === credits.title && names[10] === 'Кубок нейроконтента — Цифровой Сенеж, III место' && names[11] === 'Канцлер Серёгиус' &&
   renderGrid.children[9].children[1].children[0].type === 'iframe' &&
   renderGrid.children[9].children[1].children[0].src === 'https://rutube.ru/play/embed/eb1ba5166e11e31bd283b67076f6e418' &&
   renderGrid.children[9].children[2].textContent === 'Открыть на Rutube' &&
@@ -208,10 +208,11 @@ ok('Test grid keeps the credits iframe after the clip and before the soon stub',
   testGrid.children[9].children[0].textContent === 'Серёгиус. Титры под финальный номер' &&
   testGrid.children[9].children[1].children[0].type === 'iframe' &&
   testGrid.children[9].children[1].children[0].src === 'https://rutube.ru/play/embed/eb1ba5166e11e31bd283b67076f6e418' &&
-  testGrid.children[10].children[0].textContent === 'Канцлер Серёгиус');
+  testGrid.children[10].children[0].textContent === 'Кубок нейроконтента — Цифровой Сенеж, III место' &&
+  testGrid.children[11].children[0].textContent === 'Канцлер Серёгиус');
 
 var readyBefore = ['Открытка', 'Алина — Очень Странный Дед Мороз ОСД (Новогоднее поздравление)', 'Котмонавты росКОТмоса', 'Звёздные войны в деревне (ЗВ)', 'Финансовые мультики против мошенников', 'Алексей против тараканов', 'Кот-детектив', 'Алина в школе'];
-var soonAfter = ['Серёгиус. Титры под финальный номер', 'Канцлер Серёгиус', 'Матиз', 'Собаки блогеры', 'Роскосмос', 'Стасов калоген', 'Черепашки в гараже'];
+var soonAfter = ['Серёгиус. Титры под финальный номер', 'Кубок нейроконтента — Цифровой Сенеж, III место', 'Канцлер Серёгиус', 'Матиз', 'Собаки блогеры', 'Роскосмос', 'Стасов калоген', 'Черепашки в гараже'];
 ok('Clip sits between Alina in school and Seregius credits',
   JSON.stringify(names.slice(0, 8)) === JSON.stringify(readyBefore) &&
   names[8] === 'Очищаем планету - очищаем орбиту!' &&
@@ -252,6 +253,19 @@ ok('VK clip sits before the Seregius credits card',
   testClip.children[1].className === 'rv-box rv-vk-wide' &&
   testClip.children[1].children[0].src === 'https://vk.com/video_ext.php?oid=317680&id=456239471&hd=2' &&
   testClip.children[1].children[1].className === 'rv-poster');
+
+
+// Финальный ролик хакатона: карточка с файлом на Яндекс Диске рядом с остальными видео.
+var senezh = renderWindow.RUDIK_VIDEOS.find(function (v) { return v.title === 'Кубок нейроконтента — Цифровой Сенеж, III место'; });
+ok('Senezh final card: Yandex key, poster and local player page',
+  senezh && senezh.yadisk && senezh.yadisk.key === 'https://yadi.sk/i/utZvqDKLUeb3oA' && senezh.poster === '/video/senezh-final.jpg' &&
+  fs.existsSync(path.join(root, 'video/senezh-final.jpg')) && /name="referrer" content="no-referrer"/.test(read('video/senezh-player.html')));
+ok('Senezh final card renders poster button and original link',
+  names[10] === senezh.title && renderGrid.children[10].children[1].children[0].className === 'rv-poster' &&
+  renderGrid.children[10].children[2].href === 'https://yadi.sk/i/utZvqDKLUeb3oA');
+ok('Awards carousel has six photos with Yandex originals',
+  (function () { var j = JSON.parse(read('data/iishnitsa-gallery.json')); var s = j.sections.filter(function (x) { return x.id === 'nagrady'; })[0];
+    return s && s.images.length === 6 && s.images.every(function (i) { return /^https:\/\/yadi\.sk\/i\//.test(i.full) && fs.existsSync(path.join(root, i.src.slice(1))); }); })());
 
 console.log(fail ? '\n' + fail + ' failed' : '\nall checks passed');
 process.exit(fail ? 1 : 0);

@@ -276,6 +276,56 @@
     });
   }
 
+  /* Полный размер лежит на Яндекс Диске (публичный ключ в поле full). Диск отдаёт файл
+     только без Referer, поэтому на время лайтбокса страница получает referrer=no-referrer. */
+  var YA_API = 'https://cloud-api.yandex.net/v1/disk/public/resources/download?public_key=';
+  var refMeta = null;
+  function safeFull(k) {
+    return (typeof k === 'string' && /^https:\/\/yadi\.sk\/i\/[A-Za-z0-9_-]{6,}$/.test(k)) ? k : '';
+  }
+  function esc(s) {
+    return String(s || '').replace(/[&<>"]/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]; });
+  }
+  function captionFor(img, fullKey) {
+    if (!fullKey) return img.alt || '';
+    return esc(img.alt) + ' · <a href="' + fullKey + '" target="_blank" rel="noopener noreferrer" style="color:#fff;text-decoration:underline">оригинал на Яндекс Диске</a>';
+  }
+  function refOn() {
+    if (refMeta) return;
+    refMeta = document.createElement('meta');
+    refMeta.name = 'referrer';
+    refMeta.content = 'no-referrer';
+    document.head.appendChild(refMeta);
+  }
+  function refOff() {
+    if (refMeta && refMeta.parentNode) refMeta.parentNode.removeChild(refMeta);
+    refMeta = null;
+  }
+  function resolveFull(g, item) {
+    if (!item.full || item.fullState) return;
+    item.fullState = 1;
+    refOn();
+    fetch(YA_API + encodeURIComponent(item.full), { cache: 'no-store', referrerPolicy: 'no-referrer' })
+      .then(function (r) { if (!r.ok) throw new Error('ya'); return r.json(); })
+      .then(function (j) {
+        var href = String((j && j.href) || '');
+        if (!/^https:\/\/[a-z0-9.-]+\.yandex\.(net|ru)\//.test(href)) throw new Error('ya-href');
+        var im = new Image();
+        im.referrerPolicy = 'no-referrer';
+        im.onload = function () {
+          item.src = href;
+          item.w = im.naturalWidth || item.w;
+          item.h = im.naturalHeight || item.h;
+          item.rdSize = true;
+          item.fullState = 2;
+          if (activeLB === g) { g.invalidateCurrItems(); g.updateSize(true); }
+        };
+        im.onerror = function () { item.fullState = 3; };
+        im.src = href;
+      })
+      .catch(function () { item.fullState = 3; });
+  }
+
   function openLightbox(images, index, st) {
     if (activeLB) return;
     var el = document.querySelector('body > .pswp') || document.querySelector('.pswp');
@@ -291,11 +341,13 @@
       var shown = host.querySelector('.ii-slide[data-ii="' + i + '"]:not(.ii-clone) img');
       var same = shown && (shown.currentSrc === src || shown.getAttribute('src') === src);
       var known = !!(same && shown.naturalWidth);
+      var fullKey = safeFull(img.full);
       return {
+        full: fullKey,
         src: src,
         w: known ? shown.naturalWidth : 1600,
         h: known ? shown.naturalHeight : 900,
-        title: img.alt || '',
+        title: captionFor(img, fullKey),
         msrc: src,
         rdSize: known
       };
@@ -311,6 +363,7 @@
       escKey: true
     });
     g.listen('gettingData', function (i, item) {
+      resolveFull(g, item);
       if (item.rdSize || item.rdLoading) return;
       item.rdLoading = true;
       var im = new Image();
@@ -327,6 +380,7 @@
     st.lb = true;
     activeLB = g;
     g.listen('destroy', function () {
+      refOff();
       activeLB = null;
       st.lb = false;
       lbAcc = 0;
@@ -414,6 +468,8 @@
       for (var k = 0; k < links.length; k++) {
         var img = links[k].querySelector('img');
         var item = { src: links[k].getAttribute('href'), alt: (img && img.getAttribute('alt')) || title.trim() };
+        var fk = links[k].getAttribute('data-full');
+        if (fk) item.full = fk;
         var rawPos = img ? img.style.objectPosition : '';
         if (!rawPos && img) {
           var pos = /object-position\s*:\s*([^;]+)/i.exec(img.getAttribute('style') || '');
@@ -474,7 +530,7 @@
   }
 
   var fallback = fromDom();
-  fetch('/data/iishnitsa-gallery.json?v=3', { credentials: 'same-origin' })
+  fetch('/data/iishnitsa-gallery.json?v=4', { credentials: 'same-origin' })
     .then(function (r) { if (!r.ok) throw new Error('gallery'); return r.json(); })
     .then(function (data) {
       var sections = data && data.sections;

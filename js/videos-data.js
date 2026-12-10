@@ -32,6 +32,12 @@ window.RUDIK_VIDEOS = [
      без полей. Отдельного title в ответе video.get нет: заголовок карточки —
      публичное описание без хэштегов. order 8.5 — между «Алина в школе» (8)
      и «Серёгиус. Титры» (9). Остальные order не трогаем. */
+  /* Финальный ролик команды «Котмонавты», 56,7 с, III место 08.12.2026. Файл на Яндекс Диске
+     (публичный ключ yadisk.key); плеер — /video/senezh-player.html (referrer=no-referrer). */
+  { title: 'Кубок нейроконтента — Цифровой Сенеж, III место',
+    credit: 'команда «Котмонавты»',
+    order: 9.5, poster: '/video/senezh-final.jpg',
+    yadisk: { key: 'https://yadi.sk/i/utZvqDKLUeb3oA' } },
   { title: 'Очищаем планету - очищаем орбиту!',
     credit: 'в соавторстве с Александром Фролкиным',
     order: 8.5, poster: '/video/ochishchaem-planetu.jpg',
