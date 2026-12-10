@@ -530,7 +530,7 @@
   }
 
   var fallback = fromDom();
-  fetch('/data/iishnitsa-gallery.json?v=4', { credentials: 'same-origin' })
+  fetch('/data/iishnitsa-gallery.json?v=5', { credentials: 'same-origin' })
     .then(function (r) { if (!r.ok) throw new Error('gallery'); return r.json(); })
     .then(function (data) {
       var sections = data && data.sections;
