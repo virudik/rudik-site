@@ -3,7 +3,7 @@
   if (grid) {
     var items = (window.RUDIK_VIDEOS || []).slice();
     function group(v) {
-      if (v.file || (v.rutube && v.review !== 'pending') || v.youtube || v.vk) return 0;
+      if (v.file || (v.rutube && v.review !== 'pending') || v.youtube || v.vk || v.yadisk) return 0;
       if (v.rutube || v.review === 'pending') return 1;
       return 2;
     }
@@ -69,6 +69,30 @@
             if (vf.src.indexOf('autoplay=') < 0) vf.src += '&autoplay=1';
           });
         }
+      } else if (v.yadisk && /^https:\/\/yadi\.sk\/i\/[A-Za-z0-9_-]{6,}$/.test(v.yadisk.key || '')) {
+        // Файл на Яндекс Диске: обложка, по нажатию — плеер в iframe (referrer=no-referrer, иначе Диск отвечает 403).
+        var yPoster = document.createElement('button');
+        yPoster.type = 'button';
+        yPoster.className = 'rv-poster';
+        yPoster.setAttribute('aria-label', 'Смотреть: ' + v.title);
+        if (v.poster) {
+          var yImg = document.createElement('img');
+          yImg.src = v.poster; yImg.alt = ''; yImg.loading = 'lazy';
+          yPoster.appendChild(yImg);
+        }
+        var yPlay = document.createElement('div'); yPlay.className = 'rv-play';
+        yPoster.appendChild(yPlay);
+        b.appendChild(yPoster);
+        yPoster.addEventListener('click', function () {
+          var yf = document.createElement('iframe');
+          yf.src = '/video/senezh-player.html?k=' + encodeURIComponent(v.yadisk.key) + '&autoplay=1';
+          yf.title = v.title;
+          yf.allow = 'autoplay; fullscreen; picture-in-picture';
+          yf.allowFullscreen = true;
+          yf.setAttribute('frameborder', '0');
+          b.insertBefore(yf, yPoster);
+          if (yPoster.parentNode) yPoster.parentNode.removeChild(yPoster);
+        });
       } else if (v.rutube && v.review === 'pending') {
         var wait = document.createElement('div');
         wait.className = 'rv-pending';
@@ -88,6 +112,14 @@
         source = document.createElement('a');
         source.href = 'https://rutube.ru/' + (v.shorts ? 'shorts/' : 'video/') + v.rutube + '/';
         source.textContent = v.review === 'pending' ? 'Проверить на Rutube' : 'Открыть на Rutube';
+        source.className = 'rv-source';
+        source.target = '_blank'; source.rel = 'noopener noreferrer';
+        c.appendChild(source);
+      }
+      if (v.yadisk && /^https:\/\/yadi\.sk\/i\/[A-Za-z0-9_-]{6,}$/.test(v.yadisk.key || '')) {
+        source = document.createElement('a');
+        source.href = v.yadisk.key;
+        source.textContent = 'Открыть оригинал на Яндекс Диске';
         source.className = 'rv-source';
         source.target = '_blank'; source.rel = 'noopener noreferrer';
         c.appendChild(source);

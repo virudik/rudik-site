@@ -1,0 +1,30 @@
+/* ИИшница: кнопка «Портфолио (PDF)», блок «Портфолио, визитка и обучение». */
+.ii-order.ii-order-pdf { background:#fff; color:#d50000 !important; border:2px solid #d50000; box-shadow:none; font-size:20px; padding:14px 30px; margin:10px 0 0 12px; }
+.ii-order.ii-order-pdf svg { width:26px; height:26px; fill:#d50000; }
+.ii-order.ii-order-pdf:hover { background:#d50000; color:#fff !important; box-shadow:0 10px 22px rgba(213,0,0,.35); }
+.ii-order.ii-order-pdf:hover svg { fill:#fff; }
+
+#iiFlow .ii-awards { max-width:940px; margin:46px auto 0; }
+#iiFlow .ii-awards h3 { font-size:22px; font-weight:800; text-transform:uppercase; margin:0 0 14px; color:#111; border-left:6px solid #d50000; padding-left:10px; scroll-margin-top:72px; }
+.ii-aw-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.ii-aw-card { background:#faf6f0; border-radius:14px; box-shadow:0 5px 16px rgba(0,0,0,.18); padding:16px; display:flex; flex-direction:column; gap:10px; box-sizing:border-box; }
+.ii-aw-wide { grid-column:1 / -1; flex-direction:row; align-items:center; gap:22px; }
+.ii-aw-t { font:bold 19px/26px 'Open Sans',Arial,sans-serif; color:#1F1209; }
+.ii-aw-card p { font:normal 15px/22px 'Open Sans',Arial,sans-serif; color:#4a3d33; margin:0; }
+.ii-aw-img { display:block; border-radius:10px; overflow:hidden; background:#e7e1da; line-height:0; }
+.ii-aw-img img { width:100%; height:auto; display:block; }
+.ii-aw-pair { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.ii-aw-btn { display:inline-block; align-self:flex-start; padding:10px 20px; border-radius:30px; background:#d50000; color:#fff !important; font:bold 15px/1 'Open Sans',Arial,sans-serif; text-decoration:none !important; }
+.ii-aw-btn:hover { background:#a80000; }
+.ii-aw-link { font:600 14px/20px 'Open Sans',Arial,sans-serif; color:#315da6; text-decoration:underline; text-underline-offset:2px; }
+.ii-aw-link:hover { color:#a42a86; }
+.ii-aw-wide .ii-aw-img { flex:0 0 46%; }
+.ii-aw-wide .ii-aw-body { display:flex; flex-direction:column; gap:10px; }
+@media (max-width:600px) {
+  .ii-aw-grid { grid-template-columns:1fr; }
+  .ii-aw-wide { flex-direction:column; align-items:stretch; }
+  .ii-aw-wide .ii-aw-img { flex:none; }
+  .ii-order.ii-order-pdf { margin-left:0; }
+}
+.ii-aw-card:first-child .ii-aw-img { max-height:300px; }
+.ii-aw-card:first-child .ii-aw-img img { height:300px; object-fit:cover; object-position:top center; }
