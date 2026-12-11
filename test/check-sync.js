@@ -263,9 +263,9 @@ ok('Senezh final card: Yandex key, poster and local player page',
 ok('Senezh final card renders poster button and original link',
   names[10] === senezh.title && renderGrid.children[10].children[1].children[0].className === 'rv-poster' &&
   renderGrid.children[10].children[2].href === 'https://yadi.sk/i/utZvqDKLUeb3oA');
-ok('Awards carousel has seven photos with Yandex originals',
+ok('Awards carousel has eight photos with Yandex originals',
   (function () { var j = JSON.parse(read('data/iishnitsa-gallery.json')); var s = j.sections.filter(function (x) { return x.id === 'nagrady'; })[0];
-    return s && s.images.length === 7 && s.images.every(function (i) { return /^https:\/\/yadi\.sk\/i\//.test(i.full) && fs.existsSync(path.join(root, i.src.slice(1))); }); })());
+    return s && s.images.length === 8 && s.images.every(function (i) { return /^https:\/\/yadi\.sk\/i\//.test(i.full) && fs.existsSync(path.join(root, i.src.slice(1))); }); })());
 
 console.log(fail ? '\n' + fail + ' failed' : '\nall checks passed');
 process.exit(fail ? 1 : 0);
