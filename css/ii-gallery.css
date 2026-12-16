@@ -9,15 +9,15 @@
   color: #5c4a3a;
   margin-left: 0.45em;
 }
-/* Та же строка, что подпись соавторства в карточках «Мои видео». */
+/* Подпись соавторства в заголовке ленты — справа от названия, как подзаголовки .ii-sub: мельче и серым (правка владельца 17.12.2026). */
 #iiGallery h3 .ii-credit {
-  display: block;
-  margin-top: 2px;
+  display: inline;
+  margin-left: 0.45em;
   text-transform: none;
   letter-spacing: 0;
-  font: 700 18px/26px 'Open Sans', sans-serif;
-  color: #1F1209;
-  text-align: center;
+  font-weight: 600;
+  font-size: 0.72em;
+  color: #5c4a3a;
 }
 
 /* запасной ряд, если скрипт не запустился: фото видны, ленту можно прокрутить */
