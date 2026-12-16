@@ -38,6 +38,11 @@ window.RUDIK_VIDEOS = [
     credit: 'команда «Котмонавты»',
     order: 9.5, poster: '/video/senezh-final.jpg',
     yadisk: { key: 'https://yadi.sk/i/utZvqDKLUeb3oA' } },
+  /* Показ мод с принтами ДЗЗ (файл на Яндекс Диске «Показ мод ДЗЗ v1_1.mp4», 1:28, 1920×1080, ~117 МБ).
+     Оригинал остаётся на Яндекс Диске (публичный ключ yadisk.key); плеер — /video/yadisk-player.html. */
+  { title: 'Показ мод с принтами ДЗЗ',
+    order: 9.6, poster: '/video/dzz-pokaz-mod.jpg',
+    yadisk: { key: 'https://yadi.sk/i/VRaSQee5qKtHxg', player: 'yadisk' } },
   { title: 'Очищаем планету - очищаем орбиту!',
     credit: 'в соавторстве с Александром Фролкиным',
     order: 8.5, poster: '/video/ochishchaem-planetu.jpg',

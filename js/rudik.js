@@ -85,7 +85,7 @@
         b.appendChild(yPoster);
         yPoster.addEventListener('click', function () {
           var yf = document.createElement('iframe');
-          yf.src = '/video/senezh-player.html?k=' + encodeURIComponent(v.yadisk.key) + '&autoplay=1';
+          yf.src = '/video/' + (v.yadisk.player === 'yadisk' ? 'yadisk-player.html' : 'senezh-player.html') + '?k=' + encodeURIComponent(v.yadisk.key) + '&autoplay=1';
           yf.title = v.title;
           yf.allow = 'autoplay; fullscreen; picture-in-picture';
           yf.allowFullscreen = true;

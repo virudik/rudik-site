@@ -426,3 +426,11 @@ html body { transition:transform .9s cubic-bezier(.5,0,.3,1); }
 .rv-box .rv-pending { color:#fff; font:600 18px/1.45 'Open Sans',sans-serif; text-align:center; padding:20px; }
 .rv-card .rv-check { color:#715e23; font:500 12px/1.4 'Open Sans',sans-serif; margin-top:4px; }
 
+
+/* ИИшница, правки 16.12.2026 */
+/* 3. Больше воздуха между чертой под мотоциклистом (#wb_element_instance9001) и началом блока ИИшницы */
+#wb_main #page_3 { margin-top: 72px; }
+/* 5. Овал «Видео» заметнее остальных: заливка фирменным красным, значок ▶, чуть крупнее */
+.ii-chips a.ii-chip-video { background:#d50000; color:#fff; padding:10px 20px; font-size:16px; box-shadow:0 4px 12px rgba(213,0,0,.35); align-self:center; }
+.ii-chips a.ii-chip-video span { display:inline-block; font-size:12px; margin-right:5px; vertical-align:1px; }
+.ii-chips a.ii-chip-video:hover, .ii-chips a.ii-chip-video:focus-visible { background:#a80000; border-color:#a80000; color:#fff; }
