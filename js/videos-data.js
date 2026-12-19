@@ -46,7 +46,7 @@ window.RUDIK_VIDEOS = [
   /* Евгений Радист — боевик v3 (файл на Яндекс Диске «Радист — боевик v3.mp4», 4:23, 1920×1080, ~334 МБ); оригинал на Яндексе. */
   { title: 'Евгений Радист',
     order: 9.7, poster: '/video/radist-boevik.jpg',
-    yadisk: { key: 'https://disk.yandex.ru/i/oM1zghV3_1Sr2Q', player: 'yadisk' } },
+    yadisk: { key: 'https://yadi.sk/i/oM1zghV3_1Sr2Q', player: 'yadisk' } },
   { title: 'Очищаем планету - очищаем орбиту!',
     credit: 'в соавторстве с Александром Фролкиным',
     order: 8.5, poster: '/video/ochishchaem-planetu.jpg',
