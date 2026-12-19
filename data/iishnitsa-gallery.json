@@ -544,8 +544,44 @@
       "credit": "в соавторстве с Александром Фролкиным",
       "images": [
         {
-          "src": "/img/ai/ochishchaem/ochishchaem-planetu.jpg",
-          "alt": "Очищаем планету - очищаем орбиту!: инженер за столом с чертежами в лаборатории"
+          "src": "/img/ai/ochishchaem/f1-masterskaya-chertezh.jpg",
+          "alt": "Очищаем планету: инженер в мастерской изучает чертёж рядом с пластиковой бутылкой"
+        },
+        {
+          "src": "/img/ai/ochishchaem/f2-butylka-v-musor.jpg",
+          "alt": "Очищаем планету: инженер тянется к мусорному ведру с пластиковой бутылкой"
+        },
+        {
+          "src": "/img/ai/ochishchaem/f3-siniy-bak.jpg",
+          "alt": "Очищаем планету: инженер идёт к синему баку для переработки"
+        },
+        {
+          "src": "/img/ai/ochishchaem/f4-sortirovka.jpg",
+          "alt": "Очищаем планету: работница сортирует пластиковые бутылки на конвейере завода"
+        },
+        {
+          "src": "/img/ai/ochishchaem/f5-drobilka.jpg",
+          "alt": "Очищаем планету: измельчённый пластик сыплется в дробилку"
+        },
+        {
+          "src": "/img/ai/ochishchaem/f6-pechat-zahvata.jpg",
+          "alt": "Очищаем планету: печать детали из переработанного пластика"
+        },
+        {
+          "src": "/img/ai/ochishchaem/r1-sborka-sputnika.jpg",
+          "alt": "Очищаем планету: спутник на стенде сборки"
+        },
+        {
+          "src": "/img/ai/ochishchaem/r2-start-rakety.jpg",
+          "alt": "Очищаем планету: ночной старт ракеты"
+        },
+        {
+          "src": "/img/ai/ochishchaem/r3-zahvat-musora.jpg",
+          "alt": "Очищаем планету: захват из переработанного пластика ловит космический мусор над Землёй"
+        },
+        {
+          "src": "/img/ai/ochishchaem/r4-sputnik-na-orbite.jpg",
+          "alt": "Очищаем планету: спутник на орбите над Землёй"
         }
       ]
     },
