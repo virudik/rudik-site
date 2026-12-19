@@ -174,3 +174,5 @@
 ### 08.11 — заменённые MP4 убраны из текущего сайта
 
 После фактического воспроизведения всех шести Rutube-видео и проверки обратного скачивания двух ZIP с Google Drive удалены только video/alina-ny.mp4 и video/zv.mp4 (161912522 байта). Ссылки заменены на уже проверенные Rutube-плееры, исходники сохранены в папке «Архив видео сайта»: https://drive.google.com/drive/folders/1OZy8tMRFsiiSCP8qN8rd7TLq-_lWKO5b. Доказательство с SHA: reports/rutube-local-video-cleanup-2026-11-08.json. Git-история не переписывалась; alina-school и все анимационные видео не трогались. Не возвращать удалённые файлы и не переносить их повторно. Cache videos-data v7; порядок владельца сохранён.
+
+- 20.12.2026: «Награды» (Сенеж) — общее фото финалистов заменено на файл 0_ 525.jpg (img/ai/nagrady/senezh-group-0525.jpg, оригинал https://disk.yandex.ru/i/bw66PRszV1E64w); gallery.json v=11, ii-gallery.js v=16.
