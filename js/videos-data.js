@@ -43,10 +43,10 @@ window.RUDIK_VIDEOS = [
   { title: 'Показ мод с принтами ДЗЗ',
     order: 9.6, poster: '/video/dzz-pokaz-mod.jpg',
     yadisk: { key: 'https://yadi.sk/i/VRaSQee5qKtHxg', player: 'yadisk' } },
-  /* Евгений Радист — боевик v3 (файл на Яндекс Диске «Радист — боевик v3.mp4», 4:23, 1920×1080, ~334 МБ); оригинал на Яндексе. */
+  /* Евгений Радист — трейлер-боевик v3, голос Евгения v6 (файл на Яндекс Диске «Радист — трейлер-боевик v3 (голос Евгения v6).mp4», 4:26, 1920×1080, ~408 МБ); оригинал на Яндексе. */
   { title: 'Евгений Радист',
     order: 9.7, poster: '/video/radist-boevik.jpg',
-    yadisk: { key: 'https://yadi.sk/i/oM1zghV3_1Sr2Q', player: 'yadisk' } },
+    yadisk: { key: 'https://yadi.sk/i/t4D6hxvLvCC6Yw', player: 'yadisk' } },
   { title: 'Очищаем планету - очищаем орбиту!',
     credit: 'в соавторстве с Александром Фролкиным',
     order: 8.5, poster: '/video/ochishchaem-planetu.jpg',
