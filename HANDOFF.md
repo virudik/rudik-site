@@ -177,3 +177,4 @@
 
 - 20.12.2026: «Награды» (Сенеж) — общее фото финалистов заменено на файл 0_ 525.jpg (img/ai/nagrady/senezh-group-0525.jpg, оригинал https://disk.yandex.ru/i/bw66PRszV1E64w); gallery.json v=11, ii-gallery.js v=16.
 - 20.12.2026: «Мои видео» — добавлено «Евгений Радист» (Радист — боевик v3.mp4, https://disk.yandex.ru/i/oM1zghV3_1Sr2Q, постер video/radist-boevik.jpg, плеер yadisk); videos-data.js v=19.
+- 20.12.2026: «Мои видео» — «Евгений Радист» переключён на финал v6 (`Радист — трейлер-боевик v3 (голос Евгения v6).mp4`, https://yadi.sk/i/t4D6hxvLvCC6Yw, 4:26, 1920×1080); заголовок, постер и плеер без изменений; videos-data.js v=21.
